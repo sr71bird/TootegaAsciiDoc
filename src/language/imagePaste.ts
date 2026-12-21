@@ -1,9 +1,10 @@
 // Paste and drop of images into the native text editor: the image is written next to the document (into
-// :imagesdir: or `tootegaAsciidoc.images.pasteDirectory`) and an `image::name.png[]` macro is inserted. Dropped
+// :imagesdir: or `tootegaAsciidoc.images.pasteDirectory`) with editable anchor, title and alt text. Dropped
 // image FILES from the workspace are referenced in place; from outside the workspace they are copied in
 // (`images.copyIntoWorkspace` = smart).
 import * as vscode from 'vscode';
 import { relativePath } from '../../shared/attributes';
+import { imageSnippet } from './imageSnippet';
 import { imagesDir, isAbsolutePath } from './paths';
 import { dlog, logError } from '../util/logger';
 
@@ -46,7 +47,7 @@ export class AsciiDocImagePasteProvider implements vscode.DocumentPasteEditProvi
           if (token.isCancellationRequested) return undefined;
           targets.push(await this.referenceFor(document, uri, workspaceEdit));
         }
-        return { snippet: new vscode.SnippetString(targets.map((t, i) => `image::${t}[\${${i + 1}:alt}]`).join('\n')), workspaceEdit };
+        return { snippet: new vscode.SnippetString(imageSnippet(targets, document.getText())), workspaceEdit };
       }
     }
     // 2) Image bytes (screenshot, copied image).
@@ -63,7 +64,7 @@ export class AsciiDocImagePasteProvider implements vscode.DocumentPasteEditProvi
       const workspaceEdit = new vscode.WorkspaceEdit();
       workspaceEdit.createFile(target, { contents: bytes, overwrite: false });
       dlog('paste', `image ${bytes.byteLength} bytes → ${target.fsPath}`);
-      return { snippet: new vscode.SnippetString(`image::${this.relative(document, target)}[\${1:alt}]`), workspaceEdit };
+      return { snippet: new vscode.SnippetString(imageSnippet([this.relative(document, target)], document.getText())), workspaceEdit };
     }
     void range;
     return undefined;

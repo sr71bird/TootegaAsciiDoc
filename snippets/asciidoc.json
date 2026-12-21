@@ -23,7 +23,7 @@
   "Caution": { "prefix": "caution", "body": ["CAUTION: $0"], "description": "CAUTION admonition" },
   "Admonition block": { "prefix": "admonition", "body": ["[${1|NOTE,TIP,IMPORTANT,WARNING,CAUTION|}]", "====", "$0", "===="], "description": "Multi-paragraph admonition" },
   "Image": { "prefix": "image", "body": ["image::${1:figure.png}[${2:Alt text}${3:,${4:300}}]"], "description": "Block image" },
-  "Image with caption": { "prefix": "figure", "body": [".${1:Caption}", "image::${2:figure.png}[${3:Alt text}]"], "description": "Image with a caption" },
+  "Image with caption": { "prefix": "figure", "body": ["[[${1:fig-name}]]", ".${2:Caption}", "image::${3:figure.png}[${4:Alt text}]"], "description": "Image with an anchor and a caption" },
   "Inline image": { "prefix": "image:", "body": ["image:${1:icon.png}[${2:alt},${3:16}]"], "description": "Inline image" },
   "Include": { "prefix": "include", "body": ["include::${1:file.adoc}[${2:leveloffset=+1}]"], "description": "Include a file" },
   "Include tag": { "prefix": "includetag", "body": ["include::${1:file.java}[tag=${2:snippet}]"], "description": "Include a tagged region of a file" },

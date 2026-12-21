@@ -46,8 +46,11 @@ you can write in a rich view, in the source, or in both at once, and the documen
   and the same toolbar acting on the text (`Ctrl+B`, `Ctrl+I`, `Ctrl+K`, list and heading shortcuts).
 - **Split mode** shows both over the same document. Edit on either side; the other updates in a moment, with the
   shared cursor keeping your place.
-- **Structure panel** with the heading tree, **undo/redo across modes**, and contained dialogs for links, images
-  (with width/height), tables, cross references (with the document's anchors suggested), footnotes, attributes,
+- **Images** support a title, an anchor ID, alternative text and dimensions. Enter an ID such as `fig-map`
+  to reference the image with `<<fig-map>>`. Double-click the image in Visual mode to edit or clear its fields.
+  When pasting or dropping images in the native text editor, press Tab to move through the ID, title and alt text.
+- **Structure panel** with the heading tree, **undo/redo across modes**, and contained dialogs for links,
+  tables, cross references (with the document's anchors suggested), footnotes, attributes,
   keyboard/button/menu macros, anchors and formulas (with a live preview).
 - **Nothing is lost**: what the visual model does not represent is carried as written — list styles, block options,
   roles, attribute lines — so a document edited in Visual mode serializes back to the AsciiDoc you would have typed.

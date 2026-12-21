@@ -97,6 +97,8 @@ export const engineTextsEn: TextosDoEditorAsciiDoc = {
     textoVazioUsaEndereco: 'Text (empty uses the address)',
     caminhoOuURL: 'Path or URL',
     imagemPlaceholder: 'images/figure.png',
+    tituloDaImagem: 'Image title (optional)',
+    ancoraDaImagem: 'Anchor ID for cross-references (optional)',
     textoAlternativo: 'Alternative text (accessibility)',
     largura: 'Width',
     altura: 'Height',
@@ -141,6 +143,8 @@ export const engineTextsEn: TextosDoEditorAsciiDoc = {
     erros: {
       informeEndereco: 'Enter the link address (https://…, mailto:… or a path).',
       informeImagem: 'Enter the image path or URL.',
+      idEmUso: 'This anchor already exists. Choose another ID.',
+      tituloSemPonto: 'Enter the title without a leading dot.',
       larguraNumero: 'Width is a number of pixels (or a percentage).',
       alturaNumero: 'Height is a number of pixels.',
       linhasEntre: 'Between 1 and 200 rows.',
