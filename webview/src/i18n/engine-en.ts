@@ -213,6 +213,7 @@ export const engineTextsEn: TextosDoEditorAsciiDoc = {
     sumarioGerado: 'Table of contents (generated on publish)',
     comentario: 'Comment',
     comentarioBloco: 'Comment (block)',
+    removerComentario: 'Delete comment',
     passagem: 'Passthrough (output as is)',
     asciidocComoVeio: 'AsciiDoc as written',
     tarefaConcluida: 'Task done',
